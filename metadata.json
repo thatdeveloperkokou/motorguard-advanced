@@ -1,0 +1,6 @@
+{
+  "name": "MotoGuard",
+  "description": "Enterprise and government AI platform for evaluating uploaded traffic videos for motorcycle helmet compliance and rider overloading.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

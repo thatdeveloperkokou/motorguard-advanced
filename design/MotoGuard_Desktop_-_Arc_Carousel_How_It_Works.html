@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>MotoGuard — Intelligent Traffic &amp; Helmet Detection</title>
+<!-- Tailwind CSS v3 with Forms and Container Queries Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Newsreader (Editorial Serif) & Plus Jakarta Sans / Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            'fir-green': '#0b3d2e',
+            'fir-green-dark': '#072b20',
+            'dark-green': '#1e4d3b',
+            'botanical-green': '#245a44',
+            'vivid-green': '#2e7d5b',
+            'frosted-green': '#c2d6c6',
+            'frosted-border': '#d2e3d6',
+            'kiwi-green': '#d8f3b8',
+            'kiwi-green-light': '#e9f9d4',
+            'canvas-tint': '#f1fcf7',
+            'surface-tint': '#ffffff',
+            charcoal: '#10221b',
+            muted: '#4a6358',
+          },
+          boxShadow: {
+            'glass': '0 20px 40px -15px rgba(11, 61, 46, 0.07), 0 0 1px 1px rgba(255, 255, 255, 0.9) inset',
+            'glass-elevated': '0 25px 50px -12px rgba(11, 61, 46, 0.1), 0 0 0 1px rgba(194, 214, 198, 0.5)',
+            'pill': '0 2px 10px rgba(11, 61, 46, 0.04)',
+          },
+          animation: {
+            'spin-slow': 'spin 24s linear infinite',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Glassmorphism & Radial Masking with Botanical Green palette -->
+<style data-purpose="custom-styling">
+    body {
+      background-color: #eaf5ef;
+      background-image: 
+        radial-gradient(circle at 50% 18%, rgba(241, 252, 247, 0.95) 0%, rgba(234, 245, 239, 0.7) 60%),
+        radial-gradient(circle at 10% 85%, rgba(216, 243, 184, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 90% 85%, rgba(194, 214, 198, 0.35) 0%, transparent 45%);
+    }
+
+    /* Soft vignette outer canvas border reminiscent of botanical editorial framing */
+    .viewport-frame {
+      box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.06), 0 30px 100px -20px rgba(11, 61, 46, 0.12);
+    }
+
+    /* Motorcycle image gradient feather mask to integrate cleanly into canvas */
+    .feather-mask {
+      -webkit-mask-image: radial-gradient(ellipse 70% 64% at 50% 55%, black 50%, transparent 96%),
+                          linear-gradient(to bottom, black 65%, transparent 98%);
+      mask-image: radial-gradient(ellipse 70% 64% at 50% 55%, black 50%, transparent 96%),
+                  linear-gradient(to bottom, black 65%, transparent 98%);
+    }
+
+    /* Curved background wire SVG style with subtle pine sage tint */
+    .wire-path {
+      stroke: rgba(15, 71, 56, 0.2);
+      stroke-width: 1.25;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 3 3;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-charcoal min-h-screen flex items-center justify-center p-3 md:p-6 lg:p-8 selection:bg-fir-green selection:text-kiwi-green" style="-webkit-font-smoothing: antialiased; text-rendering: optimizelegibility;">
+<!-- BEGIN: MainContainer -->
+<!-- Outer rounded application canvas reflecting desktop presentation -->
+<div class="viewport-frame relative w-full max-w-[1440px] bg-canvas-tint rounded-[32px] overflow-hidden border border-frosted-green/60 px-6 sm:px-10 lg:px-14 pt-8 pb-10 flex flex-col justify-between min-h-[920px]">
+<!-- Delicate SVG wire overlay connecting the floating cards across the centerpiece -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-10 hidden lg:block" preserveAspectRatio="none" viewBox="0 0 1440 920">
+<!-- Path: Left floating card to Central rider helmet -->
+<path class="wire-path" d="M 270 390 C 330 460, 480 500, 680 520"></path>
+<!-- Path: Right floating card to Central rider -->
+<path class="wire-path" d="M 1120 495 C 1040 580, 880 590, 750 560"></path>
+</svg>
+<!-- BEGIN: MainHeader -->
+<header class="relative z-30 flex items-center justify-between w-full" data-purpose="header-navigation">
+<!-- Logo -->
+<div class="flex items-center space-x-1.5" data-purpose="brand-logo">
+<span class="font-bold text-xl tracking-tight text-fir-green">MotoGuard</span>
+<span class="inline-block w-2 h-2 rounded-full bg-fir-green translate-y-[2px] ring-2 ring-kiwi-green"></span>
+</div>
+<!-- Center Floating Pill Navigation -->
+<nav class="hidden md:flex items-center space-x-1 bg-white/80 backdrop-blur-md px-2 py-1.5 rounded-full border border-frosted-green/60 shadow-pill" data-purpose="primary-navigation">
+<a class="px-4 py-1.5 text-xs font-medium text-muted hover:text-fir-green rounded-full transition-colors" href="#detection">Detection</a>
+<a class="px-4 py-1.5 text-xs font-medium text-muted hover:text-fir-green rounded-full transition-colors" href="#how-it-works">How it works</a>
+<a class="px-4 py-1.5 text-xs font-medium text-fir-green bg-kiwi-green/45 rounded-full border border-kiwi-green transition-colors" href="#integrations">Integrations</a>
+<a class="px-4 py-1.5 text-xs font-medium text-muted hover:text-fir-green rounded-full transition-colors" href="#deployments">Deployments</a>
+<a class="px-4 py-1.5 text-xs font-medium text-muted hover:text-fir-green rounded-full transition-colors" href="#pricing">Pricing</a>
+</nav>
+<!-- Right Action Button -->
+<div class="flex items-center">
+<a class="inline-flex items-center text-xs font-medium bg-fir-green text-white hover:bg-fir-green-dark px-5 py-2.5 rounded-full transition duration-150 shadow-sm border border-fir-green-dark group" href="#demo">
+<span>Book a demo</span>
+<span class="ml-1.5 inline-flex items-center text-kiwi-green group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><line x1="7" x2="17" y1="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+</a>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroContent & Interactive Centerpiece -->
+<main class="relative z-20 flex-1 flex flex-col items-center justify-between pt-6 pb-2" data-purpose="hero-section">
+<!-- Editorial Title & Introduction -->
+<div class="text-center max-w-3xl mx-auto relative px-4">
+<!-- Rotating Stamp Badge (Top Right Quadrant) -->
+<div class="hidden lg:block absolute -right-28 top-2 pointer-events-none" data-purpose="decorative-stamp">
+<div class="relative w-24 h-24 flex items-center justify-center">
+<!-- Rotating text circle -->
+<svg class="w-full h-full animate-spin-slow origin-center" viewBox="0 0 100 100">
+<defs>
+<path d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" id="circlePath"></path>
+</defs>
+<text class="fill-botanical-green uppercase" font-size="8.8" font-weight="600" letter-spacing="2.2">
+<textPath xlink:href="#circlePath">
+                  • REAL-TIME VISION • SMART AI •
+                </textPath>
+</text>
+</svg>
+<!-- Center Star Icon -->
+<div class="absolute inset-0 flex items-center justify-center">
+<svg class="w-4 h-4 text-fir-green" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Headline -->
+<h1 class="font-serif text-[46px] sm:text-[60px] lg:text-[68px] leading-[1.08] tracking-[-0.02em] text-fir-green font-normal">
+          A clearer road <br class="hidden sm:inline">
+<span class="italic font-light text-dark-green">for a safer you.</span>
+</h1>
+<!-- Subheading -->
+<p class="mt-4 text-sm sm:text-base text-muted max-w-xl mx-auto font-normal leading-relaxed">
+          MotoGuard detects helmet violations, speeding, and lane infractions in real time — turning existing traffic cameras into automated safety systems.
+        </p>
+<!-- CTA Action Buttons -->
+<div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+<a class="inline-flex items-center text-xs font-semibold bg-fir-green text-white hover:bg-fir-green-dark px-6 py-3 rounded-full transition duration-150 shadow-sm border border-fir-green-dark group" href="#trial">
+<span>Get started free</span>
+<span class="ml-1.5 text-kiwi-green group-hover:translate-x-1 transition-transform">→</span>
+</a>
+<button class="inline-flex items-center text-xs font-medium bg-white/85 hover:bg-white text-fir-green px-5 py-3 rounded-full border border-frosted-green/80 backdrop-blur shadow-sm transition hover:border-vivid-green/40" type="button">
+<svg class="w-3.5 h-3.5 mr-2 text-fir-green fill-current" viewBox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+            Watch demo
+          </button>
+</div>
+</div>
+<!-- CENTERPIECE: Dynamic Image & Cohesive Floating UI Cards -->
+<div class="relative w-full max-w-5xl mx-auto h-[460px] sm:h-[500px] flex items-end justify-center mt-2">
+<!-- Central Monochrome Motorcyclist (Provided Image https://lh3.googleusercontent.com/aida/ALJJyrAsEK_GfL95xNGXLiVPviNvDSFkItoHl1EEwC_quOYciQmX6e6GKIjWSlhoBpI2EG1hLX0_Ga5UtnZBUWKoEOpTt56XAtLG2JasiHzlTkBGxv6250uBbcpULF_JDYwYwKay_mvuEfHMcuXDglsoPtOi0FCvZyLNmhztyfo6ElXPYqILeV3hO1M0EdD3c3daW1jkyZZmcYM_92eiEwxiqShNr-O12JtTpNayC4ZQ-6wr) with Feather Mask -->
+<div class="absolute inset-x-0 bottom-0 top-6 flex justify-center items-end overflow-hidden z-0 pointer-events-none" data-purpose="motorcycle-visual-anchor">
+<div class="relative w-full max-w-2xl h-full flex items-end justify-center">
+<img alt="Monochrome motorcyclist in high contrast urban fog" class="feather-mask object-cover object-center w-[580px] h-[450px] filter contrast-125 brightness-95 opacity-90 transition-transform duration-700 ease-out hover:scale-[1.01]" src="https://lh3.googleusercontent.com/aida/ALJJyrAsEK_GfL95xNGXLiVPviNvDSFkItoHl1EEwC_quOYciQmX6e6GKIjWSlhoBpI2EG1hLX0_Ga5UtnZBUWKoEOpTt56XAtLG2JasiHzlTkBGxv6250uBbcpULF_JDYwYwKay_mvuEfHMcuXDglsoPtOi0FCvZyLNmhztyfo6ElXPYqILeV3hO1M0EdD3c3daW1jkyZZmcYM_92eiEwxiqShNr-O12JtTpNayC4ZQ-6wr">
+<!-- Soft blend gradient overlay at the base with soft botanical tint -->
+<div class="absolute inset-0 bg-gradient-to-t from-canvas-tint via-transparent to-transparent opacity-95 pointer-events-none"></div>
+</div>
+</div>
+<!-- FLOATING CARD 1: Top-Left Card -->
+<aside class="absolute left-0 sm:left-4 top-10 w-52 sm:w-60 bg-white/85 backdrop-blur-md rounded-2xl p-5 border border-frosted-border shadow-glass-elevated z-20" data-purpose="feature-card-left">
+<div class="w-8 h-8 rounded-full bg-kiwi-green/40 border border-kiwi-green flex items-center justify-center mb-4 text-fir-green">
+<!-- Radar / Sensor Waveform Icon -->
+<svg class="w-4 h-4 text-fir-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 3v18M8 7v10M4 11v2M16 7v10M20 11v2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h2 class="text-sm font-semibold tracking-tight text-fir-green leading-snug">
+            Turn vision into progress.
+          </h2>
+<p class="text-xs text-muted mt-1.5 leading-relaxed">
+            Capture, analyze and enforce in real-time.
+          </p>
+</aside>
+<!-- FLOATING CARD 2: Central Floating Vision Badge (Helmet Detection Status) -->
+<div class="absolute top-20 sm:top-16 z-20 bg-white/85 backdrop-blur-xl border border-frosted-border rounded-2xl px-4 py-2.5 shadow-glass text-left flex items-center space-x-3 transform -translate-x-12 sm:-translate-x-16 hover:translate-y-[-2px] transition duration-200" data-purpose="hud-helmet-status">
+<div class="w-8 h-8 rounded-xl bg-fir-green flex items-center justify-center flex-shrink-0 text-kiwi-green shadow-sm">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<div class="flex items-center space-x-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-kiwi-green animate-pulse"></span>
+<span class="text-xs font-semibold text-fir-green">Helmet Check</span>
+</div>
+<p class="text-[11px] text-muted">99.4% precision • Active</p>
+</div>
+</div>
+<!-- FLOATING CARD 3: Central Foreground Instant ANPR Tag -->
+<div class="absolute bottom-28 z-20 bg-white/90 backdrop-blur-lg border border-frosted-border rounded-2xl px-4 py-2.5 shadow-glass-elevated flex items-center space-x-3 transform translate-x-4 sm:translate-x-6 hover:translate-y-[-2px] transition duration-200" data-purpose="hud-plate-capture">
+<div class="w-8 h-8 rounded-xl bg-canvas-tint border border-frosted-green flex items-center justify-center flex-shrink-0 text-fir-green">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<div class="flex items-center space-x-1.5">
+<span class="text-xs font-semibold text-fir-green">Instant ANPR</span>
+<span class="text-[10px] bg-kiwi-green text-fir-green font-semibold px-1.5 py-0.5 rounded font-mono border border-kiwi-green-light">0.12s</span>
+</div>
+<p class="text-[11px] text-muted">Capture everything.</p>
+</div>
+</div>
+<!-- FLOATING CARD 4: Top-Right Card -->
+<aside class="absolute right-0 sm:right-4 top-16 w-52 sm:w-60 bg-white/85 backdrop-blur-md rounded-2xl p-5 border border-frosted-border shadow-glass-elevated z-20" data-purpose="feature-card-right">
+<!-- Stacked Device / Camera Badges -->
+<div class="flex items-center space-x-1.5 mb-4">
+<div class="flex -space-x-1.5 overflow-hidden">
+<div class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-fir-green text-kiwi-green text-[10px] font-mono ring-2 ring-white">C1</div>
+<div class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-botanical-green text-white text-[10px] font-mono ring-2 ring-white">C2</div>
+<div class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-frosted-green text-fir-green text-[10px] font-mono ring-2 ring-white">C3</div>
+</div>
+<span class="text-[11px] font-semibold text-fir-green bg-kiwi-green/50 border border-kiwi-green rounded-full px-1.5 py-0.5 ml-1">+</span>
+</div>
+<h2 class="text-sm font-semibold tracking-tight text-fir-green leading-snug">
+            Safety, anytime, anywhere.
+          </h2>
+<p class="text-xs text-muted mt-1.5 leading-relaxed">
+            Sync across all highway and urban cameras.
+          </p>
+</aside>
+<!-- Dynamic Glass Ribbon (Subtle lane violation monitor indicator) -->
+<div class="absolute right-8 sm:right-20 bottom-12 hidden md:flex items-center space-x-2.5 bg-white/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-frosted-border shadow-sm text-fir-green z-20" data-purpose="hud-lane-status">
+<span class="w-2.5 h-2.5 rounded-full bg-kiwi-green border border-fir-green/30"></span>
+<span class="text-[11px] font-medium tracking-tight">Lane Discipline • Clean Flow</span>
+</div>
+</div>
+</main>
+<!-- END: HeroContent & Interactive Centerpiece -->
+<!-- BEGIN: FooterProofBar -->
+<!-- BEGIN: How It Works Section -->
+<section class="relative z-20 py-24 max-w-6xl mx-auto w-full px-2 sm:px-4" id="how-it-works">
+<!-- Section Header -->
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-[#DCE6B8] text-[#0B3B2D] border border-kiwi-green-light mb-4 shadow-sm">
+      HOW IT WORKS
+    </span>
+<h2 class="font-serif text-3xl sm:text-4xl lg:text-[44px] leading-[1.15] text-[#0B3B2D] font-normal tracking-[-0.015em]">
+      From live feed to verified citation in seconds.
+    </h2>
+<p class="mt-4 text-sm sm:text-base leading-relaxed text-[#0B3B2D]">
+      No new street hardware required. MotoGuard plugs directly into your existing traffic infrastructure.
+    </p>
+</div>
+<!-- 3-Step Horizontal Card Row with Connectors -->
+<div class="relative w-full max-w-5xl mx-auto py-10 overflow-visible">
+<!-- Subtle guide curved arc line -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none -top-10 hidden md:block overflow-visible" preserveAspectRatio="none" viewBox="0 0 1000 400">
+<path d="M 120 220 C 350 110, 650 110, 880 220" fill="none" stroke="rgba(15, 71, 56, 0.12)" stroke-dasharray="4 4" stroke-width="1.5"></path>
+</svg>
+<!-- Arc Cards Container -->
+<div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8 lg:gap-10 relative z-10 pt-4 pb-8">
+<!-- Faded Left Peeking Arc Card (Card 00 / Preview context) -->
+
+<!-- Card 01 (Left Arc Card: tilted slightly outward and offset lower) -->
+<div class="group relative flex flex-col justify-between items-center text-center w-72 sm:w-80 md:w-72 lg:w-76 h-[430px] rounded-[28px] p-8 border border-frosted-border shadow-glass transform md:-rotate-6 md:translate-y-5 hover:rotate-0 hover:translate-y-0 hover:shadow-glass-elevated hover:z-20 transition-all duration-300" style="background: linear-gradient(165deg, rgb(249, 253, 249) 0%, rgb(231, 243, 234) 55%, rgb(220, 239, 227) 100%); -webkit-font-smoothing: antialiased; text-rendering: optimizelegibility; backface-visibility: hidden; transform: translateZ(0px);">
+<div class="flex flex-col items-center pt-3">
+<!-- Starburst Emblem -->
+<div class="w-11 h-11 rounded-2xl bg-white/70 border border-kiwi-green flex items-center justify-center text-fir-green mb-5 shadow-sm group-hover:scale-105 transition-transform">
+<svg class="w-6 h-6 text-fir-green" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 1.5L14.3 8.7L21.5 11L14.3 13.3L12 20.5L9.7 13.3L2.5 11L9.7 8.7L12 1.5Z"></path>
+<circle cx="12" cy="11" fill="#d8f3b8" r="2"></circle>
+</svg>
+</div>
+<span class="text-[11px] font-mono uppercase tracking-widest text-[#358152] font-semibold mb-1">Step 01</span>
+<h3 class="font-serif text-2xl font-medium text-fir-green mb-3 tracking-tight">Connect existing cameras</h3>
+<p class="text-xs leading-relaxed px-2 font-normal text-[#16382C] font-medium">
+          Integrate with existing IP, RTSP, and intersection CCTV streams in minutes with zero street disruption or hardware replacement.
+        </p>
+</div>
+<button class="w-full py-3 px-5 bg-white rounded-full text-[11px] font-semibold tracking-wider text-fir-green shadow-pill border border-frosted-border hover:bg-fir-green hover:text-white transition duration-200 uppercase" type="button">
+        Read more
+      </button>
+</div>
+<!-- Card 02 (Center Arc Card: apex, upright, elevated) -->
+<div class="group relative flex flex-col justify-between items-center text-center w-72 sm:w-80 md:w-72 lg:w-76 h-[440px] rounded-[28px] p-8 border border-[#99B393]/60 shadow-glass-elevated transform md:-translate-y-4 hover:-translate-y-6 hover:shadow-xl z-10 transition-all duration-300" style="background: linear-gradient(165deg, rgb(247, 252, 249) 0%, rgb(223, 240, 230) 50%, rgb(205, 229, 215) 100%); -webkit-font-smoothing: antialiased; text-rendering: optimizelegibility; backface-visibility: hidden; transform: translateZ(0px);">
+<div class="flex flex-col items-center pt-3">
+<!-- Starburst Emblem -->
+<div class="w-11 h-11 rounded-2xl bg-fir-green flex items-center justify-center text-kiwi-green mb-5 shadow-sm group-hover:scale-105 transition-transform">
+<svg class="w-6 h-6 text-kiwi-green" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 1.5L14.3 8.7L21.5 11L14.3 13.3L12 20.5L9.7 13.3L2.5 11L9.7 8.7L12 1.5Z"></path>
+<circle cx="12" cy="11" fill="#ffffff" r="2"></circle>
+</svg>
+</div>
+<span class="text-[11px] font-mono uppercase tracking-widest text-[#245a44] font-semibold mb-1">Step 02</span>
+<h3 class="font-serif text-2xl font-medium text-fir-green mb-3 tracking-tight">AI flags infractions</h3>
+<p class="text-xs leading-relaxed px-2 font-normal text-[#16382C] font-medium">
+          Sub-second vision models automatically isolate helmetless riders, passenger count violations, and lane infractions with 99.4% precision.
+        </p>
+</div>
+<button class="w-full py-3 px-5 bg-white rounded-full text-[11px] font-semibold tracking-wider text-fir-green shadow-pill border border-frosted-border hover:bg-fir-green hover:text-white transition duration-200 uppercase" type="button">
+        Read more
+      </button>
+</div>
+<!-- Card 03 (Right Arc Card: tilted slightly outward right and offset lower) -->
+<div class="group relative flex flex-col justify-between items-center text-center w-72 sm:w-80 md:w-72 lg:w-76 h-[430px] rounded-[28px] p-8 border border-frosted-border shadow-glass transform md:rotate-6 md:translate-y-5 hover:rotate-0 hover:translate-y-0 hover:shadow-glass-elevated hover:z-20 transition-all duration-300" style="background: linear-gradient(165deg, rgb(244, 250, 246) 0%, rgb(218, 236, 225) 50%, rgb(196, 222, 208) 100%); -webkit-font-smoothing: antialiased; text-rendering: optimizelegibility; backface-visibility: hidden; transform: translateZ(0px);">
+<div class="flex flex-col items-center pt-3">
+<!-- Starburst Emblem -->
+<div class="w-11 h-11 rounded-2xl bg-white/70 border border-kiwi-green flex items-center justify-center text-fir-green mb-5 shadow-sm group-hover:scale-105 transition-transform">
+<svg class="w-6 h-6 text-fir-green" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 1.5L14.3 8.7L21.5 11L14.3 13.3L12 20.5L9.7 13.3L2.5 11L9.7 8.7L12 1.5Z"></path>
+<circle cx="12" cy="11" fill="#d8f3b8" r="2"></circle>
+</svg>
+</div>
+<span class="text-[11px] font-mono uppercase tracking-widest text-[#358152] font-semibold mb-1">Step 03</span>
+<h3 class="font-serif text-2xl font-medium text-fir-green mb-3 tracking-tight">Export citations</h3>
+<p class="text-xs leading-relaxed px-2 font-normal text-[#16382C] font-medium">
+          Generate verified digital evidence packets with tamper-proof timestamps, high-res license plate crops, and municipality API dispatches.
+        </p>
+</div>
+<button class="w-full py-3 px-5 bg-white rounded-full text-[11px] font-semibold tracking-wider text-fir-green shadow-pill border border-frosted-border hover:bg-fir-green hover:text-white transition duration-200 uppercase" type="button">
+        Read more
+      </button>
+</div>
+<!-- Faded Right Peeking Arc Card (Card 04 / Preview context) -->
+
+</div>
+</div>
+</section><section class="relative z-20 w-full max-w-6xl mx-auto px-2 sm:px-4 pb-12" id="demo"><div class="rounded-[28px] bg-[#0B3B2D] p-8 sm:p-12 lg:p-14 shadow-glass-elevated border border-[#245a44]/40"><div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"><div class="lg:col-span-6 text-left"><span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-[#DCE6B8] text-[#0B3B2D] mb-5">LIVE PILOT &amp; DEMO</span><h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] text-white font-normal tracking-[-0.015em]">See MotoGuard detect violations on your roads.</h2><p class="mt-4 text-sm sm:text-base text-[#99B393] leading-relaxed max-w-lg">Book a 20-minute walkthrough with our traffic AI engineers. Bring a sample intersection feed or test on our live dataset.</p><ul class="mt-7 space-y-3"><li class="flex items-center space-x-3 text-sm text-white"><span class="w-5 h-5 rounded-full bg-[#DCE6B8]/15 border border-[#DCE6B8]/40 flex items-center justify-center flex-shrink-0 text-[#DCE6B8]"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>Works with existing RTSP / CCTV cameras</span></li><li class="flex items-center space-x-3 text-sm text-white"><span class="w-5 h-5 rounded-full bg-[#DCE6B8]/15 border border-[#DCE6B8]/40 flex items-center justify-center flex-shrink-0 text-[#DCE6B8]"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>Custom pilot deployment in under 48 hours</span></li><li class="flex items-center space-x-3 text-sm text-white"><span class="w-5 h-5 rounded-full bg-[#DCE6B8]/15 border border-[#DCE6B8]/40 flex items-center justify-center flex-shrink-0 text-[#DCE6B8]"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>Full ANPR &amp; helmet violation accuracy report</span></li></ul></div><div class="lg:col-span-6"><div class="bg-white rounded-2xl p-6 sm:p-7 border border-[#99B393]/60 shadow-glass-elevated"><div class="pb-5 mb-5 border-b border-[#d2e3d6]"><div class="flex items-center justify-between mb-3"><span class="text-xs font-semibold text-[#0B3B2D] tracking-tight">Select Date &amp; Time</span><span class="text-[11px] font-mono text-[#4a6358]">EST (UTC-5)</span></div><div class="grid grid-cols-4 gap-2 mb-3"><button type="button" class="py-2 px-2 rounded-xl border border-[#d2e3d6] text-center hover:border-[#0B3B2D] transition-colors"><span class="block text-[10px] uppercase text-[#4a6358] font-medium">Tue</span><span class="block text-sm font-semibold text-[#0B3B2D]">12</span></button><button type="button" class="py-2 px-2 rounded-xl bg-[#0B3B2D] text-white text-center shadow-sm"><span class="block text-[10px] uppercase text-[#DCE6B8] font-medium">Wed</span><span class="block text-sm font-semibold">13</span></button><button type="button" class="py-2 px-2 rounded-xl border border-[#d2e3d6] text-center hover:border-[#0B3B2D] transition-colors"><span class="block text-[10px] uppercase text-[#4a6358] font-medium">Thu</span><span class="block text-sm font-semibold text-[#0B3B2D]">14</span></button><button type="button" class="py-2 px-2 rounded-xl border border-[#d2e3d6] text-center hover:border-[#0B3B2D] transition-colors"><span class="block text-[10px] uppercase text-[#4a6358] font-medium">Fri</span><span class="block text-sm font-semibold text-[#0B3B2D]">15</span></button></div><div class="flex items-center gap-2"><button type="button" class="flex-1 py-1.5 px-3 rounded-full border border-[#d2e3d6] text-xs font-medium text-[#4a6358] hover:border-[#0B3B2D] hover:text-[#0B3B2D] transition-colors">10:00 AM</button><button type="button" class="flex-1 py-1.5 px-3 rounded-full bg-[#DCE6B8] border border-[#99B393]/60 text-xs font-semibold text-[#0B3B2D]">2:30 PM</button></div></div><form class="space-y-3.5"><div><label class="block text-[11px] font-medium text-[#4a6358] mb-1">Work Email</label><input type="email" placeholder="name@agency.gov" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#d2e3d6] text-[#10221b] placeholder-[#4a6358]/60 focus:outline-none focus:border-[#0B3B2D] focus:ring-1 focus:ring-[#0B3B2D]"></div><div><label class="block text-[11px] font-medium text-[#4a6358] mb-1">City / Agency / Organization</label><input type="text" placeholder="e.g. Metro Traffic Authority" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#d2e3d6] text-[#10221b] placeholder-[#4a6358]/60 focus:outline-none focus:border-[#0B3B2D] focus:ring-1 focus:ring-[#0B3B2D]"></div><div><label class="block text-[11px] font-medium text-[#4a6358] mb-1">Number of Cameras</label><select class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#d2e3d6] text-[#10221b] bg-white focus:outline-none focus:border-[#0B3B2D] focus:ring-1 focus:ring-[#0B3B2D]"><option>1–10 cameras</option><option>11–50 cameras</option><option>51–250 cameras</option><option>250+ cameras</option></select></div><button type="submit" class="w-full mt-2 py-3 px-5 rounded-full bg-[#DCE6B8] hover:bg-[#d8f3b8] text-[#0B3B2D] text-xs font-bold tracking-tight transition-colors shadow-sm">Confirm demo booking →</button></form></div></div></div></div></section>
+<!-- END: How It Works Section --><footer class="relative z-30 w-full max-w-6xl mx-auto mt-6 rounded-[32px] overflow-hidden border border-frosted-border shadow-glass-elevated bg-[#f1fcf7] text-[#10221b]" data-purpose="rich-footer"><div class="relative w-full h-44 sm:h-52 overflow-hidden bg-gradient-to-b from-[#e0ede5] via-[#ebf6f1] to-[#f1fcf7] flex items-end justify-center"><svg class="w-full h-full object-cover pointer-events-none opacity-85" preserveAspectRatio="none" viewBox="0 0 1200 240"><defs><linearGradient id="skyGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8ebde" stop-opacity="0.6"></stop><stop offset="100%" stop-color="#f1fcf7" stop-opacity="0"></stop></linearGradient><linearGradient id="mountainGrad1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#709382" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#16382C" stop-opacity="0.15"></stop></linearGradient><linearGradient id="mountainGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e5b47" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#0b3d2e" stop-opacity="0.25"></stop></linearGradient><linearGradient id="ridgeGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b3d2e" stop-opacity="0.8"></stop><stop offset="100%" stop-color="#072b20" stop-opacity="0.95"></stop></linearGradient></defs><rect width="1200" height="240" fill="url(#skyGlow)"></rect><path d="M 0 120 Q 140 40 280 85 T 620 60 T 940 95 T 1200 50 L 1200 240 L 0 240 Z" fill="url(#mountainGrad1)"></path><path d="M 0 145 Q 180 80 340 120 T 720 90 T 1020 135 T 1200 100 L 1200 240 L 0 240 Z" fill="url(#mountainGrad2)"></path><path d="M 0 175 Q 130 145 270 160 T 560 135 T 860 155 T 1080 130 T 1200 145 L 1200 240 L 0 240 Z" fill="url(#ridgeGrad)" opacity="0.22"></path><g opacity="0.45" fill="#0b3d2e"><polygon points="180,185 186,160 192,185"></polygon><polygon points="205,190 210,165 215,190"></polygon><polygon points="320,180 326,150 332,180"></polygon><polygon points="340,185 345,158 350,185"></polygon><polygon points="760,175 766,148 772,175"></polygon><polygon points="780,180 785,155 790,180"></polygon><polygon points="910,175 916,145 922,175"></polygon></g><g transform="translate(980, 75) scale(0.95)" opacity="0.55"><path d="M 140 95 C 138 85, 142 75, 145 60 C 130 62, 120 48, 135 35 C 145 25, 160 20, 175 30 C 190 18, 205 28, 200 42 C 215 50, 205 68, 192 70 C 195 85, 185 95, 178 95 C 170 95, 165 80, 160 95 Z" fill="#0b3d2e"></path><rect x="162" y="85" width="8" height="35" fill="#072b20"></rect></g></svg><div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f1fcf7] to-transparent pointer-events-none"></div></div><div class="px-6 sm:px-10 lg:px-14 pb-12 pt-4 relative z-10"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-[#c0c9c3]/70 border-b border-[#c0c9c3]/60 pb-12"><div class="lg:pr-8 flex flex-col justify-between"><span class="block text-xs font-mono uppercase tracking-widest text-[#0B3B2D] font-bold mb-5">LEARN &amp; PRODUCT</span><div class="grid grid-cols-2 gap-4 text-xs"><ul class="space-y-3 text-[#245a44]"><li><a href="#detection" class="hover:text-[#0B3B2D] transition-colors font-medium">What's New</a></li><li><a href="#how-it-works" class="hover:text-[#0B3B2D] transition-colors font-medium">Getting Started</a></li><li><a href="#free-trial" class="hover:text-[#0B3B2D] transition-colors font-medium">Free Pilot</a></li></ul><ul class="space-y-3 text-[#245a44]"><li><a href="#anpr" class="hover:text-[#0B3B2D] transition-colors font-medium">ANPR Vision</a></li><li><a href="#edge" class="hover:text-[#0B3B2D] transition-colors font-medium">Edge Devices</a></li><li><a href="#api" class="hover:text-[#0B3B2D] transition-colors font-medium">CCTV Ingest</a></li></ul></div></div><div class="lg:px-8"><span class="block text-xs font-mono uppercase tracking-widest text-[#0B3B2D] font-bold mb-5">SOLUTIONS &amp; GENERAL</span><ul class="space-y-3 text-xs text-[#245a44]"><li><a href="#police" class="hover:text-[#0B3B2D] transition-colors font-medium">Municipal Police</a></li><li><a href="#highways" class="hover:text-[#0B3B2D] transition-colors font-medium">Highway Authorities</a></li><li><a href="#smart-cities" class="hover:text-[#0B3B2D] transition-colors font-medium">Smart Cities</a></li><li><a href="#pilot" class="hover:text-[#0B3B2D] transition-colors font-medium">Pilot Program</a></li><li><a href="#cases" class="hover:text-[#0B3B2D] transition-colors font-medium">Case Studies</a></li></ul></div><div class="lg:px-8"><span class="block text-xs font-mono uppercase tracking-widest text-[#0B3B2D] font-bold mb-5">GOVERNANCE &amp; TRUST</span><ul class="space-y-3 text-xs text-[#245a44]"><li><a href="#responsible-ai" class="hover:text-[#0B3B2D] transition-colors font-medium">Responsible AI</a></li><li><a href="#human-loop" class="hover:text-[#0B3B2D] transition-colors font-medium">Human-in-the-Loop</a></li><li><a href="#privacy" class="hover:text-[#0B3B2D] transition-colors font-medium">Data Privacy</a></li><li><a href="#cjis" class="hover:text-[#0B3B2D] transition-colors font-medium">CJIS &amp; Security</a></li><li><a href="#custody" class="hover:text-[#0B3B2D] transition-colors font-medium">Chain of Custody</a></li></ul></div><div class="lg:pl-8"><span class="block text-xs font-mono uppercase tracking-widest text-[#0B3B2D] font-bold mb-5">RESOURCES</span><ul class="space-y-3 text-xs text-[#245a44]"><li><a href="#demo" class="hover:text-[#0B3B2D] transition-colors font-medium">Ask for Help</a></li><li><a href="#archivist" class="hover:text-[#0B3B2D] transition-colors font-medium">Archivists &amp; Logs</a></li><li><a href="#api-docs" class="hover:text-[#0B3B2D] transition-colors font-medium">Developers &amp; API</a></li><li><a href="#careers" class="hover:text-[#0B3B2D] transition-colors font-medium">Careers</a></li><li><a href="#status" class="hover:text-[#0B3B2D] transition-colors font-medium">System Status</a></li></ul></div></div><div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#4a6358]"><div class="text-center sm:text-left"><span class="font-medium text-[#0B3B2D]">© 2026 MotoGuard Inc.</span><span class="ml-2 font-normal text-[#245a44]">AI-powered computer vision for safer roads and accountable traffic enforcement.</span></div><div class="flex flex-wrap items-center justify-center gap-5 text-[11px]"><a href="#privacy" class="hover:text-[#0B3B2D] transition-colors">Privacy Policy</a><a href="#terms" class="hover:text-[#0B3B2D] transition-colors">Terms of Service</a><a href="#security-whitepaper" class="hover:text-[#0B3B2D] transition-colors">Security</a><span class="inline-flex items-center space-x-1 text-[#0B3B2D] bg-[#ebf6f1] px-2.5 py-1 rounded-full border border-[#d2e3d6]"><svg class="w-3 h-3 text-[#0B3B2D]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span class="font-medium">Global (EN)</span></span></div></div></div></footer>
+<!-- END: FooterProofBar -->
+</div>
+<!-- END: MainContainer -->
+
+
+
+
+</body></html>
